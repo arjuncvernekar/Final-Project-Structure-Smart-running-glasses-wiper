@@ -1,1 +1,8 @@
+void main() {
+  double thresh = 60.0;
+  double humidity = 78.0;
 
+  IO.println("Simulated Humidity: " + humidity + "%");
+
+
+}
