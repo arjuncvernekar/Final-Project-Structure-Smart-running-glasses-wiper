@@ -1,15 +1,17 @@
 final double HUMIDITYTHRESH = 60.0;
 
 String getWiperAction(double humidity)
+  if (humidity < 0 || humidity > 100) {
+    return "Invalid humidity, must be 0% to 100%";
+  } 
   if (humidity <= HUMIDITYTHRESH) {
-    return "Don't operate, Lens is clear";
+    return "Don't operate, lens is clear";
   } else if (humidity < 75.0) {
-    return "Trigger Wiper on Low speed, 1 wipe every 4 seconds";
+    return "Trigger Wiper Low Speed, 1 wipe every four seconds";
   } else if (humidity < 90.0) {
     return "Trigger Wiper Medium Speed, 1 wipe every two seconds";
   } else {
     return "Trigger Wiper High Speed, Continous wipe";
-  }
 }
 
 void main() {
