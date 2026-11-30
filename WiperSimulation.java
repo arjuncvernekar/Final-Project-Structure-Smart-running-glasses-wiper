@@ -1,6 +1,7 @@
 final double HUMIDITYTHRESH = 60.0;
+final int TOTALCYCLES = 8;
 
-String getWiperAction(double humidity)
+String getWiperAction(double humidity) { 
   if (humidity < 0 || humidity > 100) {
     return "Invalid humidity, must be 0% to 100%";
   } 
@@ -15,9 +16,11 @@ String getWiperAction(double humidity)
 }
 
 void main() {
-  Random rand = new Random();
-  double humidity = 35.0 + rand.nextInt(64);
+  Sensor sensor = new HumiditySensor("Running Glasses Frame");
+  IO.println("Sensor: " + sensor.getSensorType());
 
-  IO.println("Simulated Humidity: " + humidity + "%");
-  IO.println("Action: " + getWiperAction(humidity));
+  for (int cycle =  1; cycle <= TOTALCYCLES; cycle++) {
+    double humidity = sensor.readValue();
+    IO.println("Cycle " + cycle + "Humidity " + humidity "% " + getWiperAction(humidity));
+  }
 }
